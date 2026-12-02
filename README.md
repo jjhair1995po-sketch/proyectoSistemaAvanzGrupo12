@@ -71,7 +71,7 @@ docker compose up -d
 |---|---|
 | Tienda (catálogo) | http://localhost:8069/shop |
 | Consultar pedido | http://localhost:8069/consulta-pedido |
-| ERP (backend) | http://localhost:8069/odoo — usuario `admin` / clave `admin` (**cámbiela** en Ajustes › Usuarios) |
+| ERP (backend) | http://localhost:8069/odoo — usuario `admin` / clave `admin` |
 | Pedidos web | Ventas › Pedidos › **Pedidos tienda en línea** |
 | Indicadores | Ventas › Informes › **Indicadores tienda (KPI)** |
 
