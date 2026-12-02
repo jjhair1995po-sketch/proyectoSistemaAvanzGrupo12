@@ -1,10 +1,10 @@
 # Mi Cervecería Nacional — ERP Odoo 18 + Tienda en línea (Unidad 2)
 
 **Asignatura:** Sistemas de Información Avanzada · Universidad Agraria del Ecuador
-**Paralelo / grupo:** [6SA o 6SB] / [N.º de grupo]
-**Integrantes:** [Nombre 1 – rol] · [Nombre 2 – rol] · [Nombre 3 – rol] · [Nombre 4 – rol]
+**Paralelo / grupo:** 6SB / N.º 12
+**Integrantes:** [Pincay Ordoñez Jonathan– Coordinador y analista de negocio] · [Villacis Loor Jonathan – Desarrollador de catálogo y datos] · [Peñafiel Ortega Alex –Desarrollador de lógica del carrito de seguridad] · [Granados Quiñonez Keryn– Desarrollador de checkout pago y consulta] · [Sanchez Barreto Michaelt – Responsable de pruebas, Bi e Infraestructutra]
 
-> ⚠️ **Todos los datos son ficticios y el pago es SIMULADO.** No se procesan pagos reales
+> **Todos los datos son ficticios y el pago es SIMULADO.** No se procesan pagos reales
 > ni se usan datos personales reales. Proyecto académico.
 
 ## 1. Descripción
@@ -45,7 +45,7 @@
 ## 3. Instalación y ejecución
 
 ```bash
-# 1) Clonar y configurar credenciales (NO se suben al repositorio)
+# 1) Clonar y configurar credenciales
 git clone <URL-del-repositorio>
 cd <carpeta-del-repositorio>
 cp .env.example .env          # edite DB_PASSWORD en .env
@@ -53,7 +53,7 @@ cp .env.example .env          # edite DB_PASSWORD en .env
 # 2) Construir la imagen
 docker compose build
 
-# 3) PASO 1 – Base de la Unidad 1 (solo la primera vez; tarda varios minutos)
+# 3) PASO 1 – 
 docker compose run --rm web odoo -d beer --without-demo=all --load-language=es_EC --stop-after-init \
   -i setup_ec,l10n_ec,sale_management,purchase,account,stock,hr_expense,hr,contacts,fleet,hr_attendance,point_of_sale,web_responsive,account_asset_management,account_financial_report,account_usability,date_range,report_xlsx,report_xlsx_helper,om_hr_payroll
 
@@ -117,5 +117,3 @@ Resultado esperado al final del log: `0 failed, 0 error(s) of 10 tests`.
 
 Autoría del grupo: `addons/cerveceria_ecommerce` y `addons/setup_ec`, además de la configuración de Docker.
 
-## 7. Uso de IA generativa
-[Declarar aquí: herramienta usada, para qué, qué revisó el grupo y qué aportó cada integrante.]
