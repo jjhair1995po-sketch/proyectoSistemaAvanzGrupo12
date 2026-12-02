@@ -88,7 +88,7 @@ Con el respaldo `beer_unidad1_unidad2.zip` (se entrega aparte; no está en el re
 |---|---|
 | Tienda (catálogo) | http://localhost:8069/shop |
 | Consultar pedido | http://localhost:8069/consulta-pedido |
-| ERP (backend) | http://localhost:8069/odoo — usuario `admin`, clave `admin` (cámbiela en Ajustes › Usuarios) |
+| ERP (backend) | http://localhost:8069/odoo — usuario `admin`, clave `admin` |
 | Pedidos web | Ventas › Órdenes › **Pedidos tienda en línea** |
 | Indicadores | Ventas › Reportes › **Indicadores tienda (KPI)** |
 
