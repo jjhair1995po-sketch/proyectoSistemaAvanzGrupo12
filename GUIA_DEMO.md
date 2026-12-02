@@ -1,4 +1,4 @@
-# Guía de demostración (máx. 5 minutos) y evidencias para el informe
+# Guía de demostración y evidencias para el informe
 
 Antes de exponer: `docker compose up -d`, abrir http://localhost:8069/shop en una ventana
 **de incógnito** (cliente) y el ERP en otra ventana normal (admin).
