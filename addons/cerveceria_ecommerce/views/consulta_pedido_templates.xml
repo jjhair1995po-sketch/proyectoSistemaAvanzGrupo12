@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="consulta_pedido" name="Consultar pedido">
+        <t t-call="website.layout">
+            <div id="wrap" class="container py-5" style="max-width: 820px;">
+                <h1 class="h2 mb-3">Consultar pedido</h1>
+                <p class="text-muted">
+                    Ingrese el número de pedido (por ejemplo <code>S00012</code>) y el correo
+                    con el que realizó la compra.
+                </p>
+
+                <form action="/consulta-pedido" method="post" class="row g-2 mb-4">
+                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                    <div class="col-md-4">
+                        <input type="text" name="referencia" class="form-control"
+                               placeholder="N.º de pedido" t-att-value="referencia" required="required"/>
+                    </div>
+                    <div class="col-md-5">
+                        <input type="email" name="email" class="form-control"
+                               placeholder="Correo electrónico" t-att-value="email" required="required"/>
+                    </div>
+                    <div class="col-md-3 d-grid">
+                        <button type="submit" class="btn btn-primary">Consultar</button>
+                    </div>
+                </form>
+
+                <div t-if="error" class="alert alert-danger" role="alert" t-esc="error"/>
+
+                <t t-if="order">
+                    <div class="card">
+                        <div class="card-header d-flex justify-content-between">
+                            <strong>Pedido <t t-esc="order.name"/></strong>
+                            <span class="badge text-bg-success" t-if="order.state == 'sale'">Confirmado</span>
+                            <span class="badge text-bg-secondary" t-elif="order.state == 'cancel'">Cancelado</span>
+                            <span class="badge text-bg-warning" t-else="">Pendiente</span>
+                        </div>
+                        <div class="card-body">
+                            <p class="mb-2">
+                                Fecha: <span t-field="order.date_order"/><br/>
+                                Cliente: <t t-esc="cliente"/><br/>
+                                Pago: <strong>SIMULADO</strong> (sin cobro real)
+                            </p>
+                            <table class="table table-sm">
+                                <thead>
+                                    <tr>
+                                        <th>Producto</th>
+                                        <th class="text-end">Cant.</th>
+                                        <th class="text-end">P. unit.</th>
+                                        <th class="text-end">Subtotal</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr t-foreach="order.order_line.filtered(lambda l: not l.display_type)" t-as="line">
+                                        <td t-esc="line.name if line.is_delivery else (line.name_short or line.product_id.display_name)"/>
+                                        <td class="text-end" t-esc="int(line.product_uom_qty)"/>
+                                        <td class="text-end"><span t-field="line.price_unit"
+                                            t-options="{'widget': 'monetary', 'display_currency': order.currency_id}"/></td>
+                                        <td class="text-end"><span t-field="line.price_subtotal"/></td>
+                                    </tr>
+                                </tbody>
+                                <tfoot>
+                                    <tr><td colspan="3" class="text-end">Subtotal</td>
+                                        <td class="text-end"><span t-field="order.amount_untaxed"/></td></tr>
+                                    <tr><td colspan="3" class="text-end">Impuestos</td>
+                                        <td class="text-end"><span t-field="order.amount_tax"/></td></tr>
+                                    <tr><td colspan="3" class="text-end"><strong>Total</strong></td>
+                                        <td class="text-end"><strong t-field="order.amount_total"/></td></tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+                </t>
+            </div>
+        </t>
+    </template>
+</odoo>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Aviso en el paso de pago: el pago es SIMULADO -->
+    <template id="payment_aviso_simulado" inherit_id="website_sale.payment"
+              name="Cervecería: aviso de pago simulado">
+        <xpath expr="//div[@id='address_on_payment']" position="before">
+            <div class="alert alert-warning o_cerveceria_pago_simulado" role="alert">
+                <strong>PAGO SIMULADO.</strong>
+                Esta tienda es un prototipo académico: no se realiza ningún cobro real.
+                Use el método <em>Demo</em> y escriba cualquier número de tarjeta ficticio
+                (no ingrese datos reales).
+            </div>
+        </xpath>
+    </template>
+
+    <!-- Constancia en la página de confirmación -->
+    <template id="confirmation_constancia" inherit_id="website_sale.confirmation"
+              name="Cervecería: constancia del pedido">
+        <xpath expr="//t[@t-set='tx_sudo']" position="after">
+            <div class="alert alert-success o_cerveceria_constancia" role="status">
+                <h4 class="alert-heading mb-1">
+                    Constancia de pedido N.º <span t-field="order.name"/>
+                </h4>
+                <div>
+                    Total: <strong t-field="order.amount_total"/> ·
+                    Fecha: <span t-field="order.date_order" t-options="{'widget': 'date'}"/>
+                </div>
+                <div class="mt-1">
+                    <strong>PAGO SIMULADO</strong>: esta confirmación no acredita un pago bancario.
+                    Puede verificar su pedido en
+                    <a href="/consulta-pedido">Consultar pedido</a>
+                    con este número y su correo.
+                </div>
+            </div>
+        </xpath>
+    </template>
+</odoo>

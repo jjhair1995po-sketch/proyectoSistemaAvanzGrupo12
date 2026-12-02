@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Proveedor de pago de PRUEBAS (Demo): pago SIMULADO, sin cobro real.
+         Se desactiva el pago exprés para que el cliente siempre complete sus
+         datos de contacto (validación de campos obligatorios, P06). -->
+    <function model="payment.provider" name="write"
+              eval="[[ref('payment.payment_provider_demo')],
+                     {'state': 'test', 'is_published': True, 'allow_express_checkout': False,
+                      'allow_tokenization': False, 'name': 'Pago de prueba (SIMULADO)'}]"/>
+</odoo>

@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="kpi_tienda_view_list" model="ir.ui.view">
+        <field name="name">cerveceria.kpi.tienda.list</field>
+        <field name="model">cerveceria.kpi.tienda</field>
+        <field name="arch" type="xml">
+            <list string="Indicadores de pedidos" create="0" edit="0" delete="0">
+                <field name="fecha"/>
+                <field name="order_id"/>
+                <field name="canal"/>
+                <field name="num_pedidos" sum="Total pedidos"/>
+                <field name="importe_total" sum="Ventas"/>
+                <field name="ticket_promedio" avg="Ticket promedio"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="kpi_tienda_view_pivot" model="ir.ui.view">
+        <field name="name">cerveceria.kpi.tienda.pivot</field>
+        <field name="model">cerveceria.kpi.tienda</field>
+        <field name="arch" type="xml">
+            <pivot string="Pedidos por canal y ticket promedio" sample="1">
+                <field name="canal" type="row"/>
+                <field name="num_pedidos" type="measure"/>
+                <field name="importe_total" type="measure"/>
+                <field name="ticket_promedio" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="kpi_tienda_view_graph" model="ir.ui.view">
+        <field name="name">cerveceria.kpi.tienda.graph</field>
+        <field name="model">cerveceria.kpi.tienda</field>
+        <field name="arch" type="xml">
+            <graph string="Pedidos por canal" type="bar" sample="1">
+                <field name="canal"/>
+                <field name="num_pedidos" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="kpi_tienda_view_search" model="ir.ui.view">
+        <field name="name">cerveceria.kpi.tienda.search</field>
+        <field name="model">cerveceria.kpi.tienda</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="order_id"/>
+                <filter name="f_tienda" string="Tienda en línea" domain="[('canal', '=', 'tienda')]"/>
+                <filter name="f_interno" string="Venta interna" domain="[('canal', '=', 'interno')]"/>
+                <separator/>
+                <filter name="f_fecha" string="Fecha" date="fecha"/>
+                <group>
+                    <filter name="g_canal" string="Canal" context="{'group_by': 'canal'}"/>
+                    <filter name="g_dia" string="Día" context="{'group_by': 'fecha:day'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_kpi_tienda" model="ir.actions.act_window">
+        <field name="name">Indicadores tienda (KPI)</field>
+        <field name="res_model">cerveceria.kpi.tienda</field>
+        <field name="view_mode">pivot,graph,list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Confirme pedidos para ver los indicadores.</p>
+            <p>Pedidos por canal = conteo de pedidos confirmados. Ticket promedio = importe total / n.º de pedidos.</p>
+        </field>
+    </record>
+    <menuitem id="menu_kpi_tienda" name="Indicadores tienda (KPI)"
+              parent="sale.menu_sale_report" action="action_kpi_tienda" sequence="50"/>
+</odoo>

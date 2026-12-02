@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Regla de envío explícita (RF-06):
+         * Retiro en planta: 0,00 USD.
+         * Envío a domicilio: 3,50 USD fijo; GRATIS si el pedido supera 40 USD. -->
+    <record id="product_envio_domicilio" model="product.product">
+        <field name="name">Envío a domicilio</field>
+        <field name="default_code">ENVIO</field>
+        <field name="type">service</field>
+        <field name="list_price">3.50</field>
+        <field name="sale_ok" eval="False"/>
+        <field name="purchase_ok" eval="False"/>
+        <field name="invoice_policy">order</field>
+    </record>
+
+    <record id="product_retiro_planta" model="product.product">
+        <field name="name">Retiro en planta</field>
+        <field name="default_code">RETIRO</field>
+        <field name="type">service</field>
+        <field name="list_price">0.0</field>
+        <field name="sale_ok" eval="False"/>
+        <field name="purchase_ok" eval="False"/>
+        <field name="invoice_policy">order</field>
+    </record>
+
+    <record id="carrier_retiro_planta" model="delivery.carrier">
+        <field name="name">Retiro en planta (gratis)</field>
+        <field name="delivery_type">fixed</field>
+        <field name="fixed_price">0.0</field>
+        <field name="sequence">1</field>
+        <field name="product_id" ref="product_retiro_planta"/>
+        <field name="is_published" eval="True"/>
+    </record>
+
+    <record id="carrier_envio_domicilio" model="delivery.carrier">
+        <field name="name">Envío a domicilio</field>
+        <field name="delivery_type">fixed</field>
+        <field name="fixed_price">3.50</field>
+        <field name="free_over" eval="True"/>
+        <field name="amount">40.0</field>
+        <field name="sequence">2</field>
+        <field name="product_id" ref="product_envio_domicilio"/>
+        <field name="is_published" eval="True"/>
+    </record>
+
+    <!-- Se oculta el método genérico de Odoo para dejar solo los dos anteriores -->
+    <function model="delivery.carrier" name="write"
+              eval="[[ref('delivery.free_delivery_carrier')], {'is_published': False}]"/>
+</odoo>

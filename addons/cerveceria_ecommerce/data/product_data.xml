@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Catálogo FICTICIO para la demostración (precios sin IVA, en USD). -->
+<odoo>
+    <record id="product_lager" model="product.template">
+        <field name="name">Rubia del Guayas Lager 330 ml</field>
+        <field name="default_code">CNV-001</field>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True"/>
+        <field name="list_price">1.75</field>
+        <field name="standard_price">0.7</field>
+        <field name="description_ecommerce">Lager dorada y ligera, 4,5 % alc. Botella 330 ml.</field>
+        <field name="public_categ_ids" eval="[Command.set([ref('categ_cervezas')])]"/>
+        <field name="website_sequence">10</field>
+        <field name="is_published" eval="True"/>
+        <field name="allow_out_of_stock_order" eval="False"/>
+        <field name="show_availability" eval="True"/>
+        <field name="available_threshold">10</field>
+        <field name="image_1920" type="base64" file="cerveceria_ecommerce/static/img/lager.png"/>
+    </record>
+    <record id="product_ipa" model="product.template">
+        <field name="name">Montañita IPA 330 ml</field>
+        <field name="default_code">CNV-002</field>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True"/>
+        <field name="list_price">2.5</field>
+        <field name="standard_price">1.05</field>
+        <field name="description_ecommerce">India Pale Ale con lúpulo cítrico, 6,2 % alc.</field>
+        <field name="public_categ_ids" eval="[Command.set([ref('categ_cervezas')])]"/>
+        <field name="website_sequence">20</field>
+        <field name="is_published" eval="True"/>
+        <field name="allow_out_of_stock_order" eval="False"/>
+        <field name="show_availability" eval="True"/>
+        <field name="available_threshold">10</field>
+        <field name="image_1920" type="base64" file="cerveceria_ecommerce/static/img/ipa.png"/>
+    </record>
+    <record id="product_stout" model="product.template">
+        <field name="name">Chimborazo Stout 330 ml</field>
+        <field name="default_code">CNV-003</field>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True"/>
+        <field name="list_price">2.75</field>
+        <field name="standard_price">1.15</field>
+        <field name="description_ecommerce">Stout oscura con notas de café y cacao ecuatoriano, 5,8 % alc.</field>
+        <field name="public_categ_ids" eval="[Command.set([ref('categ_cervezas')])]"/>
+        <field name="website_sequence">30</field>
+        <field name="is_published" eval="True"/>
+        <field name="allow_out_of_stock_order" eval="False"/>
+        <field name="show_availability" eval="True"/>
+        <field name="available_threshold">10</field>
+        <field name="image_1920" type="base64" file="cerveceria_ecommerce/static/img/stout.png"/>
+    </record>
+    <record id="product_wheat" model="product.template">
+        <field name="name">Galápagos Wheat 330 ml</field>
+        <field name="default_code">CNV-004</field>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True"/>
+        <field name="list_price">2.25</field>
+        <field name="standard_price">0.95</field>
+        <field name="description_ecommerce">Cerveza de trigo turbia y refrescante, 5 % alc.</field>
+        <field name="public_categ_ids" eval="[Command.set([ref('categ_cervezas')])]"/>
+        <field name="website_sequence">40</field>
+        <field name="is_published" eval="True"/>
+        <field name="allow_out_of_stock_order" eval="False"/>
+        <field name="show_availability" eval="True"/>
+        <field name="available_threshold">10</field>
+        <field name="image_1920" type="base64" file="cerveceria_ecommerce/static/img/wheat.png"/>
+    </record>
+    <record id="product_amber" model="product.template">
+        <field name="name">Cotopaxi Amber Ale 330 ml</field>
+        <field name="default_code">CNV-005</field>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True"/>
+        <field name="list_price">2.4</field>
+        <field name="standard_price">1.0</field>
+        <field name="description_ecommerce">Ale ámbar maltosa con final caramelo, 5,5 % alc.</field>
+        <field name="public_categ_ids" eval="[Command.set([ref('categ_cervezas')])]"/>
+        <field name="website_sequence">50</field>
+        <field name="is_published" eval="True"/>
+        <field name="allow_out_of_stock_order" eval="False"/>
+        <field name="show_availability" eval="True"/>
+        <field name="available_threshold">10</field>
+        <field name="image_1920" type="base64" file="cerveceria_ecommerce/static/img/amber.png"/>
+    </record>
+    <record id="product_pilsner" model="product.template">
+        <field name="name">Malecón Pilsner 330 ml</field>
+        <field name="default_code">CNV-006</field>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True"/>
+        <field name="list_price">1.9</field>
+        <field name="standard_price">0.75</field>
+        <field name="description_ecommerce">Pilsner checa de temporada (agotada).</field>
+        <field name="public_categ_ids" eval="[Command.set([ref('categ_cervezas')])]"/>
+        <field name="website_sequence">60</field>
+        <field name="is_published" eval="True"/>
+        <field name="allow_out_of_stock_order" eval="False"/>
+        <field name="show_availability" eval="True"/>
+        <field name="available_threshold">10</field>
+        <field name="image_1920" type="base64" file="cerveceria_ecommerce/static/img/pilsner.png"/>
+    </record>
+    <record id="product_sixpack" model="product.template">
+        <field name="name">Six-pack Rubia del Guayas</field>
+        <field name="default_code">CNV-101</field>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True"/>
+        <field name="list_price">9.5</field>
+        <field name="standard_price">4.0</field>
+        <field name="description_ecommerce">6 botellas Lager 330 ml.</field>
+        <field name="public_categ_ids" eval="[Command.set([ref('categ_packs')])]"/>
+        <field name="website_sequence">70</field>
+        <field name="is_published" eval="True"/>
+        <field name="allow_out_of_stock_order" eval="False"/>
+        <field name="show_availability" eval="True"/>
+        <field name="available_threshold">10</field>
+        <field name="image_1920" type="base64" file="cerveceria_ecommerce/static/img/sixpack.png"/>
+    </record>
+    <record id="product_degustacion" model="product.template">
+        <field name="name">Pack degustación 4 estilos</field>
+        <field name="default_code">CNV-102</field>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True"/>
+        <field name="list_price">9.9</field>
+        <field name="standard_price">4.3</field>
+        <field name="description_ecommerce">Lager, IPA, Stout y Wheat: una de cada una.</field>
+        <field name="public_categ_ids" eval="[Command.set([ref('categ_packs')])]"/>
+        <field name="website_sequence">80</field>
+        <field name="is_published" eval="True"/>
+        <field name="allow_out_of_stock_order" eval="False"/>
+        <field name="show_availability" eval="True"/>
+        <field name="available_threshold">10</field>
+        <field name="image_1920" type="base64" file="cerveceria_ecommerce/static/img/degustacion.png"/>
+    </record>
+    <record id="product_caja" model="product.template">
+        <field name="name">Caja 12 Montañita IPA</field>
+        <field name="default_code">CNV-103</field>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True"/>
+        <field name="list_price">27.0</field>
+        <field name="standard_price">12.0</field>
+        <field name="description_ecommerce">12 botellas IPA 330 ml.</field>
+        <field name="public_categ_ids" eval="[Command.set([ref('categ_packs')])]"/>
+        <field name="website_sequence">90</field>
+        <field name="is_published" eval="True"/>
+        <field name="allow_out_of_stock_order" eval="False"/>
+        <field name="show_availability" eval="True"/>
+        <field name="available_threshold">10</field>
+        <field name="image_1920" type="base64" file="cerveceria_ecommerce/static/img/caja.png"/>
+    </record>
+    <record id="product_vaso" model="product.template">
+        <field name="name">Vaso cervecero 400 ml</field>
+        <field name="default_code">CNV-201</field>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True"/>
+        <field name="list_price">4.5</field>
+        <field name="standard_price">1.8</field>
+        <field name="description_ecommerce">Vaso de vidrio con logo de la cervecería.</field>
+        <field name="public_categ_ids" eval="[Command.set([ref('categ_accesorios')])]"/>
+        <field name="website_sequence">100</field>
+        <field name="is_published" eval="True"/>
+        <field name="allow_out_of_stock_order" eval="False"/>
+        <field name="show_availability" eval="True"/>
+        <field name="available_threshold">10</field>
+        <field name="image_1920" type="base64" file="cerveceria_ecommerce/static/img/vaso.png"/>
+    </record>
+    <record id="product_destapador" model="product.template">
+        <field name="name">Destapador metálico</field>
+        <field name="default_code">CNV-202</field>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True"/>
+        <field name="list_price">3.0</field>
+        <field name="standard_price">0.9</field>
+        <field name="description_ecommerce">Destapador de acero con imán.</field>
+        <field name="public_categ_ids" eval="[Command.set([ref('categ_accesorios')])]"/>
+        <field name="website_sequence">110</field>
+        <field name="is_published" eval="True"/>
+        <field name="allow_out_of_stock_order" eval="False"/>
+        <field name="show_availability" eval="True"/>
+        <field name="available_threshold">10</field>
+        <field name="image_1920" type="base64" file="cerveceria_ecommerce/static/img/destapador.png"/>
+    </record>
+</odoo>

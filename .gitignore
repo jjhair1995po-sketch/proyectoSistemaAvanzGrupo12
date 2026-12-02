@@ -1,0 +1,21 @@
+# Credenciales
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Archivos de Windows / macOS
+*:Zone.Identifier
+*Zone.Identifier
+Thumbs.db
+.DS_Store
+
+# Editores
+.vscode/
+.idea/
+
+# Respaldos y datos locales
+*.dump
+*.sql.gz
+filestore/
