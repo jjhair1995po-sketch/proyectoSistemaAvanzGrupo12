@@ -1,4 +1,4 @@
-# Guía de demostración (máx. 5 minutos)
+# Guía de demostración 
 
 **Grupo 12 · 6SB** — Sistemas de Información Avanzada, Unidad 2
 
