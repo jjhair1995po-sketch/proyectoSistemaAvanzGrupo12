@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mi Cervecería Nacional · Tienda en línea (proyecto académico)</title>
+  <meta name="description" content="Prototipo académico de comercio electrónico: registro de clientes, catálogo, carrito, pago simulado, ventas e inventario.">
+  <link rel="icon" href="img/lager.png">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="academic-bar">Proyecto académico · Universidad Agraria del Ecuador · Grupo 12 (6SB) · Datos ficticios y <b>pago SIMULADO</b></div>
+  <header class="topbar">
+    <a href="#/" class="brand"><img src="img/lager.png" alt=""><span>Mi Cervecería<br><b>Nacional</b></span></a>
+    <nav id="nav" aria-label="Principal"></nav>
+  </header>
+  <main id="main" tabindex="-1"><p class="loading">Cargando la tienda…</p></main>
+  <footer class="footer">
+    <p>Sistemas de Información Avanzada · Unidad 2 · Prototipo de comercio electrónico. Los datos se guardan en la base de datos de este navegador.</p>
+  </footer>
+  <div id="modal" class="modal" hidden></div>
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+  <script src="vendor/sql-wasm.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

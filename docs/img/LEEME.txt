@@ -1,0 +1,23 @@
+IMÁGENES DE LA TIENDA
+=====================
+Para cambiar una imagen, suba a GitHub (carpeta docs/img) un archivo con EXACTAMENTE
+el mismo nombre. Recomendado: PNG o JPG cuadrado de 600 x 600 px, menos de 300 KB.
+
+hero.png         Imagen grande de la portada (si no existe se usa sixpack.png)
+lager.png        Rubia del Guayas Lager 330 ml        (CNV-001)
+ipa.png          Montañita IPA 330 ml                 (CNV-002)
+stout.png        Chimborazo Stout 330 ml              (CNV-003)
+wheat.png        Galápagos Wheat 330 ml               (CNV-004)
+amber.png        Cotopaxi Amber Ale 330 ml            (CNV-005)
+pilsner.png      Malecón Pilsner 330 ml               (CNV-006)
+sixpack.png      Six-pack Rubia del Guayas            (CNV-101)
+degustacion.png  Pack degustación 4 estilos           (CNV-102)
+caja.png         Caja 12 Montañita IPA                (CNV-103)
+vaso.png         Vaso cervecero 400 ml                (CNV-201)
+destapador.png   Destapador metálico                  (CNV-202)
+
+Si usa .jpg en vez de .png, el nombre debe seguir terminando en .png
+o hay que cambiar la ruta en js/db.js.
+
+Las imágenes subidas desde "Administración > Productos" se guardan solo en el
+navegador donde se suben (no en GitHub).
