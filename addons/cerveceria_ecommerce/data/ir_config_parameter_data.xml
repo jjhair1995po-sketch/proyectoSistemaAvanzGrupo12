@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<odoo noupdate="1">
-    <!-- Máximo de unidades de un mismo producto por pedido web.
-         Se puede cambiar en Ajustes > Técnico > Parámetros del sistema. -->
-    <record id="param_max_unidades" model="ir.config_parameter">
-        <field name="key">cerveceria_ecommerce.max_unidades</field>
-        <field name="value">24</field>
-    </record>
-</odoo>
